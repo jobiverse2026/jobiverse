@@ -13,7 +13,7 @@ export default function IntroAnimation() {
 
   useEffect(() => {
     if (!showIntro) return;
-    const timer = window.setTimeout(completeIntro, 4600);
+    const timer = window.setTimeout(completeIntro, 2200);
     return () => window.clearTimeout(timer);
   }, [completeIntro, showIntro]);
 

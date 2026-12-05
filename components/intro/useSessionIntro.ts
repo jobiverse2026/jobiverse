@@ -2,16 +2,16 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-const SESSION_KEY = "jobiverse:intro-seen";
+const SESSION_KEY = "jobiverse:intro-seen-v2";
 
 export function useSessionIntro() {
   const [showIntro, setShowIntro] = useState(false);
 
   useEffect(() => {
     const forceIntro = new URLSearchParams(window.location.search).get("intro") === "1";
-    const hasSeenIntro = window.sessionStorage.getItem(SESSION_KEY) === "true";
+    const hasSeenIntro = window.localStorage.getItem(SESSION_KEY) === "true";
     if (forceIntro || !hasSeenIntro) {
-      setShowIntro(true);
+      queueMicrotask(() => setShowIntro(true));
       document.documentElement.style.overflow = "hidden";
       document.documentElement.classList.add("jv-intro-active");
     }
@@ -23,7 +23,7 @@ export function useSessionIntro() {
   }, []);
 
   const completeIntro = useCallback(() => {
-    window.sessionStorage.setItem(SESSION_KEY, "true");
+    window.localStorage.setItem(SESSION_KEY, "true");
     document.documentElement.style.overflow = "";
     setShowIntro(false);
     window.setTimeout(() => {

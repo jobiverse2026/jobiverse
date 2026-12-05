@@ -33,6 +33,7 @@ import {
   RadioTower,
   ClipboardCheck,
   Activity,
+  Bug,
   MessageSquareText,
 } from "lucide-react";
 
@@ -74,6 +75,11 @@ const menuItems = [
     title: "Business Health",
     href: "/admin/business-health",
     icon: Activity,
+  },
+  {
+    title: "Error Monitoring",
+    href: "/admin/error-monitoring",
+    icon: Bug,
   },
   {
     title: "User Feedback",

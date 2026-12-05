@@ -15,6 +15,8 @@ import { WebVitals } from "@/components/analytics/web-vitals";
 import { PwaRegister } from "@/components/pwa/pwa-register";
 import { MilestoneCelebration } from "@/components/motion/milestone-celebration";
 import { GlobalMotionLayer } from "@/components/motion/global-motion-layer";
+import { FirstLoginTour } from "@/components/onboarding/first-login-tour";
+import { ClientErrorMonitor } from "@/components/monitoring/client-error-monitor";
 
 
 export const metadata: Metadata = {
@@ -35,6 +37,7 @@ export const metadata: Metadata = {
   authors:[{name:"JobiVerse"}],
   creator:"JobiVerse",
   publisher:"JobiVerse",
+  verification:process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?{google:process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION}:undefined,
   alternates:{canonical:"/"},
   openGraph:{type:"website",locale:"en_IN",siteName:"JobiVerse",url:"/",title:"JobiVerse - India's Hiring & Career Platform",description:"Recruitment expertise, career services and intelligent HR technology for employers, professionals and students."},
   twitter:{card:"summary",title:"JobiVerse - India's Hiring & Career Platform",description:"Every Hire. Every Career. One Universe."},
@@ -57,7 +60,7 @@ export default function RootLayout({
     <html lang="en-IN" data-scroll-behavior="smooth">
       <body>
         <a href="#main-content" className="skip-to-content">Skip to main content</a>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"Organization",name:"JobiVerse",legalName:"MOHAMMAD AMIR MOHAMMAD ASLAM ANSARI",url:process.env.NEXT_PUBLIC_SITE_URL??"https://jobiverse.in",logo:`${process.env.NEXT_PUBLIC_SITE_URL??"https://jobiverse.in"}/images/branding/jobiverse-logo.webp`,email:"jobiverse@outlook.com",telephone:"+91-7738832231",address:{"@type":"PostalAddress",streetAddress:"Room No. 25, Plot No. 70, Malad (W)",addressLocality:"Mumbai",addressRegion:"Maharashtra",postalCode:"400095",addressCountry:"IN"},sameAs:["https://www.linkedin.com/in/jobiverse","https://www.instagram.com/jobiverse__/","https://www.facebook.com/profile.php?id=61592181941812","https://www.youtube.com/@Jobiverse2026"],description:"Indian recruitment and HR technology platform supporting employers, professionals, students and service creators."})}}/>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jobiverse.in/#organization",name:"JobiVerse",legalName:"MOHAMMAD AMIR MOHAMMAD ASLAM ANSARI",url:process.env.NEXT_PUBLIC_SITE_URL??"https://jobiverse.in",logo:`${process.env.NEXT_PUBLIC_SITE_URL??"https://jobiverse.in"}/images/branding/jobiverse-logo.webp`,email:"jobiverse@outlook.com",telephone:"+91-7738832231",address:{"@type":"PostalAddress",streetAddress:"Room No. 25, Plot No. 70, Malad (W)",addressLocality:"Mumbai",addressRegion:"Maharashtra",postalCode:"400095",addressCountry:"IN"},sameAs:["https://www.linkedin.com/in/jobiverse","https://www.instagram.com/jobiverse__/","https://www.facebook.com/profile.php?id=61592181941812","https://www.youtube.com/@Jobiverse2026"]},{"@type":"WebSite","@id":"https://jobiverse.in/#website",url:"https://jobiverse.in",name:"JobiVerse",publisher:{"@id":"https://jobiverse.in/#organization"},inLanguage:"en-IN",potentialAction:{"@type":"SearchAction",target:{"@type":"EntryPoint",urlTemplate:"https://jobiverse.in/jobs?q={search_term_string}"},"query-input":"required name=search_term_string"}}]})}}/>
         <AuthProvider>
           <Navbar />
           <LogoutSuccessNotice />
@@ -66,8 +69,10 @@ export default function RootLayout({
           <Suspense fallback={null}><GlobalActionSuccess /><MilestoneCelebration /></Suspense>
           <ConsentManager />
           <WebVitals />
+          <ClientErrorMonitor />
           <PwaRegister />
           <GlobalMotionLayer />
+          <FirstLoginTour />
           <div id="main-content" tabIndex={-1}>{children}</div>
           <GlobalFooter />
         </AuthProvider>
