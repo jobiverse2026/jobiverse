@@ -45,7 +45,7 @@ export default async function OnboardingPage() {
     steps = [
       { title: "Open assigned requirements", detail: "Review role context and delivery expectations", href: "/recruiter/requirements", done: (requirements ?? 0) > 0 },
       { title: "Submit your first candidate", detail: "Add a consented, relevant profile", href: "/recruiter/requirements", done: (candidates ?? 0) > 0 },
-      { title: "Maintain pipeline SLA", detail: "Update active candidates within 48 hours", href: "/recruiter/candidates", done: (candidates ?? 0) > 0 },
+      { title: "Keep candidates moving", detail: "Update every active candidate within 48 hours", href: "/recruiter/candidates", done: (candidates ?? 0) > 0 },
       { title: "Review interview calendar", detail: "Keep upcoming interviews ready for calendar export", href: "/account/calendar", done: interviews.length > 0 },
     ];
   } else {

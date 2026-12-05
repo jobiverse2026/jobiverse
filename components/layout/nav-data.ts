@@ -88,7 +88,7 @@ export const marketplaceNavigation: NavItem[] = [
 export const roleNavigation: Record<"candidate" | "employer" | "recruiter" | "admin" | "creator", NavItem[]> = {
   candidate: [
     { title: "Dashboard", href: "/candidates/dashboard" },
-    { title: "Candidate Guide", href: "/guides/candidate" },
+    { title: "How it works", href: "/guides/candidate" },
     { title: "Explore Opportunities", href: "/jobs" },
     { title: "Career", children: [
       { title: "Jobs", description: "Discover direct and partner opportunities.", href: "/jobs", icon: Briefcase },
@@ -108,7 +108,7 @@ export const roleNavigation: Record<"candidate" | "employer" | "recruiter" | "ad
   ],
   employer: [
     { title: "Dashboard", href: "/employers/dashboard" },
-    { title: "Employer Guide", href: "/guides/employer" },
+    { title: "How it works", href: "/guides/employer" },
     { title: "Hiring", children: [
       { title: "Requirements", description: "Create and track hiring mandates.", href: "/employers/requirements", icon: Briefcase },
       { title: "Candidates", description: "Review submitted talent and offers.", href: "/employers/candidates", icon: Users },
@@ -128,7 +128,7 @@ export const roleNavigation: Record<"candidate" | "employer" | "recruiter" | "ad
   ],
   recruiter: [
     { title: "Dashboard", href: "/recruiter" },
-    { title: "Recruiter Guide", href: "/guides/recruiter" },
+    { title: "How it works", href: "/guides/recruiter" },
     { title: "Recruitment", children: [
       { title: "Requirements", description: "Work on assigned hiring roles.", href: "/recruiter/requirements", icon: Briefcase },
       { title: "Candidates", description: "Manage sourcing and delivery pipelines.", href: "/recruiter/candidates", icon: Users },
@@ -157,7 +157,7 @@ export const roleNavigation: Record<"candidate" | "employer" | "recruiter" | "ad
   ],
   creator: [
     { title: "Dashboard", href: "/earn-with-jobiverse/dashboard" },
-    { title: "Creator Guide", href: "/guides/creator" },
+    { title: "How it works", href: "/guides/creator" },
     { title: "Create Service", href: "/earn-with-jobiverse/dashboard/services/new" },
     { title: "Creator Business", children: [
       { title: "Negotiations", description: "Review customer offers and counters.", href: "/earn-with-jobiverse/dashboard/offers", icon: Users },

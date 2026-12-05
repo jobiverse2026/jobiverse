@@ -405,6 +405,15 @@ body .to-zinc-700 { --tw-gradient-to: #4a3261 var(--tw-gradient-to-position); }
 .jv-scroll-orbit i{position:absolute;left:50%;width:11px;height:11px;border:2px solid white;border-radius:50%;background:#7c3aed;transform:translate(-50%,-50%);box-shadow:0 0 18px rgba(124,58,237,.55)}
 @media(max-width:767px),(prefers-reduced-motion:reduce){.jv-scroll-orbit,.jv-ambient-tone{display:none}.jv-magnetic{transform:none!important}.jv-spotlight::after{display:none}}
 
+/* Consistent keyboard, touch and reading comfort across every workspace. */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #7c3aed;
+  outline-offset: 3px;
+}
+@media (pointer: coarse) {
+  :where(button, [role="button"], input[type="checkbox"], input[type="radio"]) { min-height: 44px; min-width: 44px; }
+}
+
 html[data-universe-tone] body{transition:background-color .9s ease,background-image .9s ease}
 html[data-universe-tone=professional] body{background-color:#f8f6fa;background-image:radial-gradient(circle at 8% 52%,rgba(91,33,182,.11),transparent 36rem)}
 html[data-universe-tone=student] body{background-color:#f8f9fc;background-image:radial-gradient(circle at 8% 52%,rgba(37,99,235,.09),transparent 36rem)}

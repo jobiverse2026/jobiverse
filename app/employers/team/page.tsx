@@ -126,6 +126,7 @@ export default async function EmployerTeamPage({
             )}
 
             <section className="mt-7">
+              <SeatExplainer />
               <SeatOverview
                 employer={{ limit: limits.employer, active: usage.employer.active, pending: usage.employer.pending, left: left.employer }}
                 recruiter={{ limit: limits.recruiter, active: usage.recruiter.active, pending: usage.recruiter.pending, allocated: usage.recruiter.allocated, left: left.recruiter }}
@@ -312,6 +313,10 @@ function SeatBreakdown({ title, data }: { title: string; data: { limit: number; 
 
 function Small({ label, value }: { label: string; value: string }) {
   return <div className="rounded-xl bg-white p-3"><p className="text-[10px] font-bold uppercase text-zinc-400">{label}</p><p className="mt-1 text-sm font-semibold">{value}</p></div>;
+}
+
+function SeatExplainer() {
+  return <aside className="mb-4 rounded-3xl border border-violet-200 bg-violet-50 p-6"><p className="text-xs font-bold uppercase tracking-[.16em] text-violet-700">Seats, explained simply</p><div className="mt-4 grid gap-4 md:grid-cols-3"><div><h2 className="font-bold text-zinc-950">1 seat = 1 person</h2><p className="mt-1 text-sm leading-6 text-zinc-600">A seat gives one named team member access to the company workspace.</p></div><div><h2 className="font-bold text-zinc-950">Sub-employer seat</h2><p className="mt-1 text-sm leading-6 text-zinc-600">For your own HR or hiring manager who manages company hiring.</p></div><div><h2 className="font-bold text-zinc-950">Recruiter seat</h2><p className="mt-1 text-sm leading-6 text-zinc-600">For an authorised recruiter who works only on roles assigned by an employer.</p></div></div><p className="mt-4 rounded-2xl bg-white p-4 text-sm leading-6 text-zinc-600"><strong className="text-zinc-950">How access works:</strong> JobiVerse Admin gives the master employer access. The master employer can add sub-employers. Employers can then assign recruiter access. Suspended or removed members stop using a seat.</p></aside>;
 }
 
 function Empty({ text }: { text: string }) {

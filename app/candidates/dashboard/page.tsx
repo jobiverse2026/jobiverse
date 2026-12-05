@@ -6,6 +6,7 @@ import { OpenToWorkToggle } from "@/components/candidate/OpenToWorkToggle";
 import { CareerIntelligencePanel } from "@/components/candidate/CareerIntelligencePanel";
 import { isPaidAIEnabled } from "@/lib/ai/launch";
 import { NextBestAction } from "@/components/candidate/next-best-action";
+import { ContextHelp } from "@/components/experience/guided-next-step";
 
 export default async function CandidateDashboardPage({ searchParams }: { searchParams: Promise<{ visibility?: string }> }) {
   const { supabase, user, profile: userProfile } = await requireRole(["candidate"]);
@@ -37,8 +38,9 @@ export default async function CandidateDashboardPage({ searchParams }: { searchP
     { title: "Submit your first application", description: "Apply to a suitable role and track every hiring stage from JobiVerse.", href: "/candidates/jobs", done: (applicationsResult.count ?? 0) > 0 },
   ];
   return <main className="relative min-h-screen overflow-hidden bg-[#f5f5f3] px-5 pb-24 pt-36 sm:px-8"><div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_10%,white,transparent_28%),radial-gradient(circle_at_88%_22%,rgba(99,102,241,.11),transparent_24%)]" /><div className="relative mx-auto max-w-7xl">
-    <section className="rounded-[2.5rem] bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-700 p-8 text-white shadow-2xl sm:p-12"><p className="text-xs font-bold uppercase tracking-[.2em] text-zinc-400">Talent workspace</p><h1 className="mt-4 text-4xl font-semibold tracking-[-.04em] sm:text-6xl">Welcome, {userProfile.full_name ?? "Professional"}.</h1><p className="mt-5 max-w-2xl text-zinc-300">{professional?.headline ?? "Complete your professional profile to unlock smarter career opportunities."}</p></section>
+    <section className="rounded-[2.5rem] bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-700 p-8 text-white shadow-2xl sm:p-12"><p className="text-xs font-bold uppercase tracking-[.2em] text-zinc-400">Professional dashboard</p><h1 className="mt-4 text-4xl font-semibold tracking-[-.04em] sm:text-6xl">Welcome, {userProfile.full_name ?? "Professional"}.</h1><p className="mt-5 max-w-2xl text-zinc-300">{professional?.headline ?? "Complete your professional profile to unlock smarter career opportunities."}</p></section>
     <NextBestAction actions={nextActions} />
+    <ContextHelp guideHref="/guides/candidate" text="Follow the complete path from profile setup and job search to applications, interviews and offers." />
     <section className="relative mt-6 overflow-hidden rounded-[2.5rem] border border-white bg-white p-6 shadow-xl sm:p-8 lg:grid lg:grid-cols-[1.05fr_.95fr] lg:gap-8">
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(39,39,42,.16),transparent_65%)]" />
       <div className="relative">
@@ -88,7 +90,7 @@ export default async function CandidateDashboardPage({ searchParams }: { searchP
     <CareerIntelligencePanel profile={professional} verifiedItems={(itemsResult.data ?? []).filter((item) => item.verification_status === "verified").length} applications={applicationsResult.count ?? 0} savedJobs={savedResult.count ?? 0} resumeVersions={resumeVersionsResult.count ?? 0} />
     <section className="mt-8 grid gap-5 lg:grid-cols-[1fr_.9fr]">
       <article className="rounded-[2rem] border border-white bg-white/90 p-7 shadow-sm">
-        <p className="text-xs font-bold uppercase tracking-[.18em] text-zinc-400">Candidate timeline</p>
+        <p className="text-xs font-bold uppercase tracking-[.18em] text-zinc-400">Application journey</p>
         <h2 className="mt-2 text-3xl font-semibold tracking-[-.035em]">Your career movement.</h2>
         <div className="mt-6 space-y-4">
           <TimelineItem done title="Profile created" text="Your JobiVerse account is active."/>

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { requireRole } from "@/lib/auth/authorization";
 import { adminSupabase } from "@/lib/supabase/admin";
+import { ContextHelp, GuidedNextStep } from "@/components/experience/guided-next-step";
 
 function isMissingRequirementAssignmentsTable(error: any) {
   const message = String(error?.message ?? "").toLowerCase();
@@ -95,6 +96,12 @@ export default async function RecruiterDashboard() {
           </Link>
         </div>
       </section>
+
+      <GuidedNextStep steps={[
+        { title: "Open your assigned requirement", description: "Read the role, must-have skills and employer expectations before sourcing.", href: "/recruiter/requirements", done: requirements.length > 0 },
+        { title: "Add your first relevant candidate", description: "Submit a consented profile against the correct requirement so the employer can review it.", href: "/recruiter/requirements", done: rows.length > 0 },
+        { title: "Keep the candidate pipeline updated", description: "Update stages and feedback within 48 hours so employers always see accurate progress.", href: "/recruiter/candidates", done: rows.length > 0 && followUpDue.length === 0 },
+      ]}/>
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {metrics.map(([label, value, detail, Icon, href]) => (
@@ -193,6 +200,7 @@ export default async function RecruiterDashboard() {
           )) : <p className="rounded-2xl border border-dashed border-amber-200 bg-white/70 p-8 text-center text-sm text-amber-800 md:col-span-2 xl:col-span-3">All active candidates are inside SLA. Nice clean pipeline.</p>}
         </div>
       </section>
+      <ContextHelp guideHref="/guides/recruiter" text="Follow the complete flow from an assigned role to candidate joining." />
     </div>
   );
 }
